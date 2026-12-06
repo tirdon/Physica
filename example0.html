@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- First: on GitHub Pages this service worker adds the isolation headers the
        threaded WebAssembly build needs (bunserver.js sends them locally). -->
   <script src="coi-serviceworker.js"></script>
   <link rel="icon" href="https://thiradonius.web.app/family/logo.png">
-  <link rel="stylesheet" href="assets/shell.css">
   <title>Wave Interference · Physica</title>
   <style>
     :root { color-scheme: dark; }
@@ -121,6 +120,8 @@
       pointer-events: none;
     }
   </style>
+  <!-- After the inline styles: its screen-size and foldable rules override them. -->
+  <link rel="stylesheet" href="assets/shell.css">
 </head>
 <body>
   <div id="story">
@@ -134,7 +135,7 @@
     </div>
     <div id="story-track"></div>
   </div>
-  <p class="story-hint">Scroll to scrub · Space play/pause · ↑/↓ slides · ←/→ steps · Shift for indices</p>
+  <p class="story-hint"><span class="hint-keys">Scroll to scrub · Space play/pause · ↑/↓ slides · ←/→ steps · Shift for indices</span><span class="hint-touch">Scroll to scrub · swipe sideways to step</span></p>
   <!-- Fixed, not a bar: the story maps page scroll from the very top to time. -->
   <a class="physica-back" href="./">← Physica</a>
   <script type="module">

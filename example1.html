@@ -37,25 +37,31 @@
   </header>
 
   <main id="content" class="page demo">
-    <p class="eyebrow"><a href="./">Physica</a> · Example 1</p>
-    <h1 class="page-title">Pendulum <span class="latin">(Pendulum Simplex)</span></h1>
-    <p class="lede">A pendulum drawn from a short Swift script. The scene writes its equation of motion with MathJax,
-      swings the bob, and records every move on a timeline: pause it, or drag the slider to scrub backwards and forwards.</p>
+    <!-- Two parts, so a foldable can put the stage on one screen and the text on the other. -->
+    <div class="demo-layout">
+      <header class="demo-intro">
+        <p class="eyebrow"><a href="./">Physica</a> · Example 1</p>
+        <h1 class="page-title">Pendulum <span class="latin">(Pendulum Simplex)</span></h1>
+        <p class="lede">A pendulum drawn from a short Swift script. The scene writes its equation of motion with MathJax,
+          swings the bob, and records every move on a timeline: pause it, or drag the slider to scrub backwards and forwards.</p>
+        <div class="actions">
+          <a class="button" href="./">All Physica demos</a>
+          <a class="text-link" href="https://github.com/tirdon/Physica/blob/main/Sources/PhysicaDemo/Example1/Demos/PendulumDemo.swift">Read this demo's script <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
 
-    <div class="scene-host" id="scene-host">
-      <canvas id="main" aria-label="Pendulum animation"></canvas>
-      <button id="replay" class="replay" type="button" hidden>↻ Replay</button>
-    </div>
-    <div class="playback" id="playback">
-      <button id="playpause" type="button">Pause</button>
-      <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Timeline">
-      <span class="time" id="time">0.00 / 0.00 s</span>
-    </div>
-    <p class="hint">Hold <kbd>Shift</kbd> to number the entities, or <kbd>⌥</kbd>+<kbd>Shift</kbd> to mark the ones you can drag or tap.</p>
-
-    <div class="actions">
-      <a class="button" href="./">All Physica demos</a>
-      <a class="text-link" href="https://github.com/tirdon/Physica/blob/main/Sources/PhysicaDemo/Example1/Demos/PendulumDemo.swift">Read this demo's script <span aria-hidden="true">↗</span></a>
+      <div class="demo-stage">
+        <div class="scene-host" id="scene-host">
+          <canvas id="main" aria-label="Pendulum animation"></canvas>
+          <button id="replay" class="replay" type="button" hidden>↻ Replay</button>
+        </div>
+        <div class="playback" id="playback">
+          <button id="playpause" type="button">Pause</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Timeline">
+          <span class="time" id="time">0.00 / 0.00 s</span>
+        </div>
+        <p class="hint">Hold <kbd>Shift</kbd> to number the entities, or <kbd>⌥</kbd>+<kbd>Shift</kbd> to mark the ones you can drag or tap.</p>
+      </div>
     </div>
   </main>
 

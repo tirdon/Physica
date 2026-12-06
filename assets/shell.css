@@ -14,6 +14,10 @@
   color: #ede8de;
   font: 0.9375rem/1.6 "Inter", system-ui, -apple-system, sans-serif;
   text-align: left;
+  /* A small stage (the studio on a flip phone) scrolls the notice instead of
+     letting it spill out under the page's controls. */
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
 }
 .boot-notice + .boot-notice { top: calc(50% + 110px); }
 @media (max-width: 480px) {
@@ -49,4 +53,128 @@
   font-size: 11px;
   backdrop-filter: none;
   background: rgba(13, 20, 16, 0.9);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Every screen. The story pages and the studio run edge to edge
+   (viewport-fit=cover), so their controls keep clear of notches,
+   rounded corners and the home indicator.
+   ══════════════════════════════════════════════════════════════ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+.physica-back {
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+}
+.physica-back.compact { top: max(4px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); }
+
+/* ── Story pages (example0.html, example2.html) ───────────────── */
+/* Fill the screen that is visible now, as phone toolbars slide in and out. */
+#story-pin { height: 100vh; height: 100dvh; }
+#story-hud {
+  top: max(14px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  max-width: calc(100% - 170px);   /* clear of the "← Physica" link */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#story-caption {
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  max-width: min(calc(100% - 32px), 720px);
+}
+#story-actions {
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+#story-actions > * { pointer-events: auto; }
+.story-hint {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  max-width: calc(100% - 32px);
+  margin: 0;
+  text-align: right;
+}
+/* Touch screens have no keyboard shortcuts to list. */
+.hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .hint-keys { display: none; }
+  .hint-touch { display: inline; }
+}
+/* Small or short screens: the caption and the action buttons need the room. */
+@media (max-width: 520px), (max-height: 420px) {
+  .story-hint { display: none; }
+  #story-caption { bottom: calc(56px + env(safe-area-inset-bottom)); padding: 8px 14px; font-size: 15px; }
+}
+@media (max-width: 300px) {
+  .physica-back { padding: 4px 10px; font-size: 12px; }
+  #story-hud { max-width: calc(100% - 120px); font-size: 11px; }
+}
+
+/* ── Story Studio (studio.html) ────────────────────────────────── */
+body:has(#studio) { height: 100vh; height: 100dvh; }
+#studio {
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+/* Short screens: a slimmer timeline gives the stage the room. */
+@media (max-height: 540px) {
+  #studio { grid-template-rows: minmax(0, 1fr) 118px; }
+}
+/* Narrow screens: the stage on top, then the panels; the page scrolls. */
+@media (max-width: 820px) {
+  body:has(#studio) { height: auto; overflow: auto; }
+  #studio {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: min(72dvh, 80vw, 560px) auto auto auto;
+    grid-template-areas: "stage" "slides" "inspector" "timeline";
+  }
+  #studio-slides, #studio-inspector { border: 0; border-top: 1px solid rgba(120, 160, 140, 0.12); max-height: 50vh; }
+  #studio-timeline { min-height: 168px; }
+  .physica-back.compact { position: absolute; }
+}
+
+/* ── Foldable, half-folded like a book (two screens side by side) ─ */
+@media (horizontal-viewport-segments: 2) {
+  /* Story: the scene on the left screen, its words and buttons on the right. */
+  #story-pin .scene-host { flex: none; align-self: flex-start; width: env(viewport-segment-width 0 0); height: 100%; }
+  #story-hud { left: calc(env(viewport-segment-left 1 0) + 16px); max-width: calc(env(viewport-segment-width 1 0) - 150px); }
+  #story-caption {
+    top: 50%;
+    bottom: auto;
+    left: calc(env(viewport-segment-left 1 0) + 16px);
+    right: 16px;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+  #story-actions { left: calc(env(viewport-segment-left 1 0) + 16px); }
+  /* Studio: the stage fills the left screen; slides, inspector and timeline share the right. */
+  #studio {
+    grid-template-columns:
+      env(viewport-segment-width 0 0)
+      calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))
+      minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 168px;
+    grid-template-areas: "stage . slides inspector" "stage . timeline timeline";
+  }
+}
+
+/* ── Foldable, half-folded like a laptop (one screen above the other) ─ */
+@media (vertical-viewport-segments: 2) {
+  /* Story: the scene on the upper screen, the caption and buttons on the lower one. */
+  #story-pin .scene-host { flex: none; height: env(viewport-segment-height 0 0); }
+  #story-caption { top: calc(env(viewport-segment-top 0 1) + 20px); bottom: auto; }
+  /* Studio: stage and panels on the upper screen, the timeline on the lower one. */
+  #studio {
+    grid-template-rows:
+      env(viewport-segment-height 0 0)
+      calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0))
+      minmax(0, 1fr);
+    grid-template-areas: "slides stage inspector" ". . ." "timeline timeline timeline";
+  }
 }

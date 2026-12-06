@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- First: on GitHub Pages this service worker adds the isolation headers the
        threaded WebAssembly build needs (bunserver.js sends them locally). -->
   <script src="coi-serviceworker.js"></script>
   <link rel="icon" href="https://thiradonius.web.app/family/logo.png">
-  <link rel="stylesheet" href="assets/shell.css">
   <title>Story Studio · Physica</title>
   <style>
     :root { color-scheme: dark; }
@@ -381,6 +380,8 @@
     }
     .help-row span { color: #b9c8be; font-size: 13px; }
   </style>
+  <!-- After the inline styles: its screen-size and foldable rules override them. -->
+  <link rel="stylesheet" href="assets/shell.css">
 </head>
 <body>
   <div id="studio">

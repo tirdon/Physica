@@ -114,9 +114,59 @@
 
 .nowrap { white-space: nowrap; }
 
-/* A demo page is narrower than the home page. */
-.page.demo { width: min(1000px, 100% - 2 * clamp(16px, 4vw, 40px)); }
 
 /* The "Physica · Example 1" eyebrow links home. */
 .eyebrow a { color: inherit; text-decoration: none; }
 .eyebrow a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ══════════════════════════════════════════════════════════════
+   Pendulum page layout, for every screen
+   ══════════════════════════════════════════════════════════════ */
+.demo-layout { display: grid; gap: 28px; }
+.demo-intro .actions { margin-bottom: 0; }
+.demo-intro .lede { margin-bottom: 20px; }
+.demo-stage { min-width: 0; }
+
+/* Phones held upright and narrow windows: text, then the stage. Landscape
+   screens and wide windows: text beside the stage, with the canvas sized to
+   the height so the scene and its controls are in view together. */
+@media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+  .page.demo { padding-top: clamp(20px, 4vh, 48px); }
+  .demo-layout { grid-template-columns: minmax(220px, 1fr) minmax(0, 2.3fr); align-items: start; gap: 28px clamp(24px, 3vw, 48px); }
+  .demo-intro .page-title { font-size: clamp(2rem, 3.4vw, 3.2rem); }
+  .demo .scene-host { width: min(100%, (100dvh - 190px) * 1.6); margin-inline: auto; }
+  .demo .playback { width: min(100%, (100dvh - 190px) * 1.6); margin-inline: auto; }
+}
+/* Short screens: the bar scrolls away (family.css), so the canvas can use that room too. */
+@media (min-width: 700px) and (min-aspect-ratio: 5/4) and (max-height: 500px) {
+  .demo .scene-host, .demo .playback { width: min(100%, (100dvh - 96px) * 1.6); }
+  .demo .playback { margin-top: 8px; padding-block: 6px; }
+  .demo .hint { display: none; }
+}
+@media (max-width: 300px) {
+  .demo .playback { gap: 8px; padding: 8px 10px; }
+  .demo .playback button { min-width: 0; padding: 6px 12px; }
+  .demo .playback .time { min-width: 0; font-size: 0.75rem; }
+}
+/* Touch screens: the Shift-key overlays need a keyboard. */
+@media (hover: none) and (pointer: coarse) { .demo .hint { display: none; } }
+
+/* Foldable, like a book: the text on the left screen, the stage on the right
+   (family.css sets the two columns). */
+@media (horizontal-viewport-segments: 2) {
+  .demo-layout { grid-template-columns: var(--fold-col-1) var(--fold-col-2); column-gap: var(--fold-gutter); }
+  .demo .scene-host, .demo .playback { width: 100%; }
+}
+/* Foldable, like a laptop: the scene on the upper screen; the controls and
+   text on the lower one (family.css moves the rest of the page down). */
+@media (vertical-viewport-segments: 2) {
+  .demo .scene-host {
+    position: fixed;
+    z-index: 46;
+    top: 12px;
+    left: 50%;
+    translate: -50% 0;
+    width: min(calc(100vw - 24px), (var(--fold-top) - 24px) * 1.6);
+    margin: 0;
+  }
+}
