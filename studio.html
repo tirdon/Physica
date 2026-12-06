@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Physica · Story Studio</title>
+  <!-- First: on GitHub Pages this service worker adds the isolation headers the
+       threaded WebAssembly build needs (bunserver.js sends them locally). -->
+  <script src="coi-serviceworker.js"></script>
+  <link rel="icon" href="https://thiradonius.web.app/family/logo.png">
+  <link rel="stylesheet" href="assets/shell.css">
+  <title>Story Studio · Physica</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -433,9 +438,10 @@
       <div class="help-row"><kbd>← / →</kbd><span>Previous / next step</span></div>
     </div>
   </div>
+  <a class="physica-back compact" href="./">← Physica</a>
   <script type="module">
-    import { init } from "./js-studio/index.js";
-    await init({ getImports() { return {}; } });
+    import { boot } from "./assets/boot.js";
+    boot("js-studio", "StoryStudio", document.getElementById("scene-host"));
   </script>
 </body>
 </html>

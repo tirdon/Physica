@@ -1,0 +1,122 @@
+/* Physica site: additions on top of the family house style
+   (https://thiradonius.web.app/family/family.css). */
+
+/* ── Demo cards ─────────────────────────────────────────────── */
+.card-art .glyph { fill: var(--text-muted); stroke: none; }
+.card-art text { font: 600 13px var(--serif); fill: var(--text-secondary); stroke: none; }
+
+/* ── Code ───────────────────────────────────────────────────── */
+.code-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.code-pair .prose p:first-child { margin-top: 0; }
+/* minmax(0, …): a long command scrolls inside its code block instead of widening the page. */
+@media (max-width: 900px) { .code-pair { grid-template-columns: minmax(0, 1fr); } }
+
+.commands { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.commands h3 { margin: 0 0 6px; font-size: 1.15rem; }
+
+/* ── Pendulum demo page (example1.html) ─────────────────────── */
+.demo .scene-host {
+  position: relative;
+  overflow: hidden;          /* anchor + clip for the debug-overlay labels */
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  background: #16161c;
+}
+.demo canvas#main {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #16161c;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;   /* no long-press callout interrupting a touch/pen drag */
+}
+.demo .playback {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+.demo .playback button {
+  min-width: 78px;
+  padding: 7px 16px;
+  border: 1px solid var(--accent-1);
+  border-radius: 999px;
+  background: var(--accent-1);
+  color: var(--on-accent);
+  font: 700 0.875rem var(--sans);
+  cursor: pointer;
+}
+.demo .playback input[type="range"] { flex: 1; accent-color: var(--accent-1); }
+.demo .playback .time {
+  min-width: 104px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.demo .hint { margin: 12px 4px 0; color: var(--text-muted); font-size: 0.875rem; }
+.demo .replay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(30, 30, 38, 0.9);
+  color: #e8e8ec;
+  font: 700 1rem var(--sans);
+  cursor: pointer;
+}
+.demo .replay[hidden] { display: none; }
+
+/* Shift / Option+Shift debug overlay (drawn by the Swift web runtime). */
+.overlay-label {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(91, 140, 255, 0.85);
+  color: #fff;
+  font: 11px/1.5 ui-monospace, monospace;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.overlay-label-drag        { background: rgba(255, 170, 64, 0.92);  color: #221604; }
+.overlay-label-drop        { background: rgba(120, 230, 130, 0.92); color: #06210a; }
+.overlay-label-tap         { background: rgba(200, 150, 255, 0.92); color: #1a0a2a; }
+.overlay-label-doubleClick { background: rgba(255, 130, 190, 0.92); color: #2a0617; }
+.overlay-label-hover       { background: rgba(120, 220, 240, 0.92); color: #04222a; }
+.overlay-drop-area {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  border: 1.5px dashed rgba(120, 230, 130, 0.9);
+  background: rgba(120, 230, 130, 0.12);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.nowrap { white-space: nowrap; }
+
+/* A demo page is narrower than the home page. */
+.page.demo { width: min(1000px, 100% - 2 * clamp(16px, 4vw, 40px)); }
+
+/* The "Physica · Example 1" eyebrow links home. */
+.eyebrow a { color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; text-underline-offset: 3px; }

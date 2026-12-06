@@ -1,0 +1,91 @@
+# Publishes the Physica website (index.html and the demo pages) to GitHub Pages
+# on every push to main, with the four WebAssembly demos built fresh.
+# One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
+#
+# If the wasm build fails, the site still deploys; each demo page then explains
+# that its bundle is missing (assets/boot.js).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SWIFT_SDK: 6.3-SNAPSHOT-2026-06-11-a-wasm32-unknown-wasip1-threads
+  # The SDK release is built from swift-6.3.2-RELEASE, so it pairs with the swift:6.3.2 image.
+  SWIFT_SDK_URL: https://github.com/swiftwasm/swift/releases/download/swift-wasm-6.3-SNAPSHOT-2026-06-11-a/swift-wasm-6.3-SNAPSHOT-2026-06-11-a-wasm32-unknown-wasip1-threads.artifactbundle.zip
+  SWIFT_SDK_CHECKSUM: 5729a6dbee5bdabdf6f12d78e58d28823ca49a7470a82eaae21bd8237c147e05
+
+jobs:
+  build-demos:
+    runs-on: ubuntu-latest
+    container: swift:6.3.2
+    continue-on-error: true
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Install the WebAssembly SDK
+        run: swift sdk install "$SWIFT_SDK_URL" --checksum "$SWIFT_SDK_CHECKSUM"
+      - name: Build the demos
+        shell: bash
+        run: |
+          failed=0
+          for pair in js-example0:Example0 js-example1:Example1 js-example2:Example2 js-studio:StoryStudio; do
+            out=${pair%%:*}; product=${pair##*:}
+            echo "::group::$product → $out/"
+            swift package --swift-sdk "$SWIFT_SDK" --allow-writing-to-directory "$out" \
+              js --use-cdn --output "$out" --product "$product" \
+              || { echo "::warning::$product did not build; its page will say so."; failed=1; }
+            echo "::endgroup::"
+          done
+          exit $failed
+        continue-on-error: true
+      - name: Keep the bundles for the deploy job
+        uses: actions/upload-artifact@v7
+        with:
+          name: wasm-bundles
+          path: js-*/
+          if-no-files-found: ignore
+          retention-days: 1
+
+  deploy:
+    needs: build-demos
+    if: ${{ !cancelled() }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Fetch the bundles
+        uses: actions/download-artifact@v8
+        with:
+          name: wasm-bundles
+          path: _bundles
+        continue-on-error: true
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -R *.html coi-serviceworker.js assets _site/
+          if [ -d _bundles ]; then cp -R _bundles/. _site/; fi
+          ls _site
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

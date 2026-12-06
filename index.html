@@ -1,103 +1,155 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-family-site="physica">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Physica — Examples</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background: #101014;
-      color: #e8e8ec;
-      font: 16px/1.5 -apple-system, system-ui, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    main {
-      max-width: 640px;
-      width: 100%;
-      padding: 48px 24px;
-    }
-    h1 {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      color: #9a9aa6;
-      margin-bottom: 40px;
-    }
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    a.card {
-      display: block;
-      padding: 20px 24px;
-      border: 1px solid #2a2a34;
-      border-radius: 12px;
-      background: #1a1a22;
-      color: inherit;
-      text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    a.card:hover {
-      background: #22222e;
-      border-color: #3a3a4a;
-    }
-    .card-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .card-desc {
-      color: #9a9aa6;
-      font-size: 14px;
-    }
-    .card-tag {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .tag-animation { background: #2a2a5a; color: #8b8bff; }
-    .tag-story    { background: #1a3a2a; color: #6bdfb0; }
-    .tag-editor   { background: #3a2a1a; color: #dfb06b; }
-  </style>
+  <title>Physica · Thiradon Mueangmo</title>
+  <meta name="description" content="Physica is a Swift framework for scripted maths animation in the spirit of Manim, compiled to WebAssembly and drawn with WebGPU. Demos: wave interference, a pendulum, an equation story and a story editor.">
+  <link rel="icon" href="https://thiradonius.web.app/family/logo.png">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <!-- Every cross-origin file is loaded with CORS: once a demo has registered the
+       isolation service worker, this page is cross-origin isolated too. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://thiradonius.web.app/family/family.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/physica.css">
+  <script type="module" src="https://thiradonius.web.app/family/family.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Physica</h1>
-    <p class="subtitle">SwiftWasm animation framework — WebGPU demos</p>
-    <div class="cards">
-      <a class="card" href="example0.html">
-        <div class="card-title">Example 0 — Wave Interference</div>
-        <div class="card-desc">Finite-difference wave equation: 1-D and 2-D solvers, CFL condition, and double-slit interference — a five-slide scrollytelling explainer.</div>
-        <span class="card-tag tag-story">story</span>
-      </a>
-      <a class="card" href="example1.html">
-        <div class="card-title">Example 1 — Pendulum</div>
-        <div class="card-desc">Animated pendulum with a MathJax-rendered equation, playback controls, and a scrubbable timeline.</div>
-        <span class="card-tag tag-animation">animation</span>
-      </a>
-      <a class="card" href="example2.html">
-        <div class="card-title">Example 2 — Equation Story</div>
-        <div class="card-desc">Four-slide equation-solving story: resolve forces, drag projection operators, and watch the small-angle approximation animate.</div>
-        <span class="card-tag tag-story">story</span>
-      </a>
-      <a class="card" href="studio.html">
-        <div class="card-title">Story Studio</div>
-        <div class="card-desc">WYSIWYG story-authoring editor with live preview, undo/redo, and a JSON document format.</div>
-        <span class="card-tag tag-editor">editor</span>
-      </a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="family-bar">
+    <a class="family-home" href="https://thiradonius.web.app/"><img src="https://thiradonius.web.app/family/logo.png" alt="" width="30" height="30" crossorigin="anonymous">Thiradon Mueangmo</a>
+    <nav class="family-nav" aria-label="Sites">
+      <ul class="family-links" data-family-render data-family-current-href="./">
+        <template><li><a data-family-href="url" data-family-text="nav"></a></li></template>
+        <li><a href="https://tirdon.github.io/SwiftPortfolio/">Swift<span class="nav-long"> Portfolio</span></a></li>
+        <li><a href="https://tirdon.github.io/PhysicsProblems/">Problems</a></li>
+        <li><a href="https://tirdon.github.io/PhysicsSimulations/">Simulations</a></li>
+        <li><a href="https://tirdon.github.io/PhysicsTutorials/">Tutorials</a></li>
+        <li><a href="./" aria-current="page">Physica</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-family-theme-toggle><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">Maths animation framework</p>
+    <h1 class="page-title">Physica <span class="latin">(Machina Animationis)</span></h1>
+    <p class="lede">A Swift framework for scripted maths animation in the spirit of Manim. You write a scene as a short script of
+      shapes, formulas and moves; it compiles to WebAssembly, draws with WebGPU, and gives you a timeline you can scrub
+      and stories you scroll through.</p>
+    <div class="actions">
+      <a class="button" href="example1.html">Watch the pendulum demo</a>
+      <a class="text-link" href="https://github.com/tirdon/Physica/blob/main/API.md">Read the API <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="https://github.com/tirdon/Physica">Source on GitHub <span aria-hidden="true">↗</span></a>
     </div>
+
+    <ul class="gallery" aria-label="Demos">
+      <li class="card">
+        <div class="card-art" aria-hidden="true"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="dim" d="M70 4v18M70 28v4M70 38v18"/><path d="M14 30 a12 12 0 0 1 12 -12 M14 30 a12 12 0 0 0 12 12 M14 30 a24 24 0 0 1 24 -24 M14 30 a24 24 0 0 0 24 24" opacity=".55"/><path class="alt" d="M76 25 a8 8 0 0 1 0 0 M70 25 q14 -12 30 -6 M70 35 q14 12 30 6 M70 25 q20 5 40 5 M70 35 q20 -5 40 -5"/><circle class="fill-1" cx="14" cy="30" r="3.5"/></svg></div>
+        <div class="card-body">
+          <p class="eyebrow">Story · Example 0</p>
+          <h2><a class="card-link" href="example0.html">Wave interference</a></h2>
+          <p>Five scroll-driven slides on finite-difference wave solvers: the 1-D update stencil and the CFL condition, then a damped 2-D wave and a double slit.</p>
+          <ul class="tags" aria-label="Topics"><li>Finite differences</li><li>CFL condition</li><li>Story mode</li></ul>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card-art" aria-hidden="true"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="dim" d="M40 6h40"/><path class="dim" stroke-dasharray="3 5" d="M38 36 A26 26 0 0 0 82 36"/><path d="M60 6 L74 34"/><circle class="fill-1" cx="74" cy="34" r="6"/><path class="dim" d="M24 54h72"/><circle class="fill-2" cx="58" cy="54" r="3"/></svg></div>
+        <div class="card-body">
+          <p class="eyebrow">Animation · Example 1</p>
+          <h2><a class="card-link" href="example1.html">Pendulum</a></h2>
+          <p>A pendulum drawn from a script, its equation of motion typeset with MathJax, and a timeline you can pause and scrub.</p>
+          <ul class="tags" aria-label="Topics"><li>Scripted animation</li><li>MathJax</li><li>Scrubbable timeline</li></ul>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card-art" aria-hidden="true"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect class="dim" x="14" y="20" width="16" height="18" rx="3"/><rect x="36" y="20" width="16" height="18" rx="3"/><path d="M58 26h8M58 32h8"/><rect class="dim" x="72" y="20" width="16" height="18" rx="3"/><rect class="alt" x="94" y="20" width="14" height="18" rx="3"/><path class="alt" stroke-dasharray="2 4" d="M44 16 C 56 2, 86 2, 98 16"/><path class="alt" d="M94 12 l4 4 l-5 2"/></svg></div>
+        <div class="card-body">
+          <p class="eyebrow">Story · Example 2</p>
+          <h2><a class="card-link" href="example2.html">Equation story</a></h2>
+          <p>Four slides on a pendulum: tap the tension to split it into components, drag projection operators onto <span class="nowrap">F = mg + T</span> to solve for them, then watch sin θ become θ.</p>
+          <ul class="tags" aria-label="Topics"><li>Equation game</li><li>Vector projection</li><li>Small angles</li></ul>
+        </div>
+      </li>
+      <li class="card">
+        <div class="card-art" aria-hidden="true"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect class="dim" x="10" y="6" width="100" height="48" rx="4"/><path class="dim" d="M30 6v38M90 6v38M10 44h100"/><rect class="fill-1" x="15" y="11" width="10" height="7" rx="1.5" opacity=".9"/><rect class="dim" x="15" y="22" width="10" height="7" rx="1.5"/><rect class="dim" x="15" y="33" width="10" height="7" rx="1.5"/><path d="M46 30 q8 -14 14 0 t14 0"/><path class="alt" d="M16 49h30M52 49h22"/></svg></div>
+        <div class="card-body">
+          <p class="eyebrow">Editor</p>
+          <h2><a class="card-link" href="studio.html">Story Studio</a></h2>
+          <p>Build a story without code: place elements on the stage, script their animations slide by slide, and save the result as a JSON document.</p>
+          <ul class="tags" aria-label="Topics"><li>WYSIWYG</li><li>Undo and redo</li><li>JSON documents</li></ul>
+        </div>
+      </li>
+    </ul>
+
+    <section class="section" aria-labelledby="apiHeading">
+      <h2 class="section-title" id="apiHeading">The API in one example</h2>
+      <div class="code-pair">
+        <pre class="code"><code>scene.registerSystem(PendulumSystem.self)
+
+let pivot = Wall(face: .down)                  <span class="comment">// a ceiling</span>
+let center = pivot.center
+let string = Line(start: center, end: center - 4.j)
+let bob = Circle().move(to: string.end)        <span class="comment">// a descriptor, applied by add</span>
+string.updater = { $0.end = bob.position }     <span class="comment">// recomputed every frame</span>
+
+scene.add(pivot, string, bob)                  <span class="comment">// a 0-second clip</span>
+scene.play(bob.move(to: 1.i + 1.j), for: 2.s)
+scene.play(bob.move(to: .origin))              <span class="comment">// 1 s by default</span>
+scene.wait()                                   <span class="comment">// systems keep running</span></code></pre>
+        <div class="prose">
+          <p>Every call returns an <code>Animation</code>: <code>add</code>, <code>play</code> and <code>wait</code> queue clips on one
+            timeline, and the methods on an entity (<code>move</code>, <code>shift</code>, <code>fade</code>, <code>morph</code>)
+            describe a change without making it. That is why animations compose, and why the timeline can be scrubbed backwards.</p>
+          <p>Writing, drawing and erasing are factories: <code>scene.play(.write(title))</code> draws a formula’s strokes and then fills them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="insideHeading">
+      <h2 class="section-title" id="insideHeading">What is inside</h2>
+      <p class="section-intro">The core is dependency-free Swift 6 that builds and is tested on macOS; only the renderer and browser glue are WebAssembly-specific.</p>
+      <ul class="features">
+        <li><h3>Scrubbable timeline</h3><p>Seek to any moment and every clip replays or rewinds exactly. Entities appear and disappear with the clips that added them.</p></li>
+        <li><h3>Story mode</h3><p>Split one timeline into slides you scroll through, with camera transitions, step-by-step reveals and action buttons.</p></li>
+        <li><h3>Typeset maths</h3><p>MathJax turns TeX into glyph outlines that write, erase and morph like any shape; slice a formula to colour a single term.</p></li>
+        <li><h3>Plotting</h3><p>Planes with axes, function graphs, vector fields and streamlines. Change the data and the plot morphs to match.</p></li>
+        <li><h3>Equation game</h3><p>Drag a term across the equals sign and both sides change by its inverse, checked by an exact computer-algebra core.</p></li>
+        <li><h3>Rigid-body physics</h3><p>Bodies integrated in Hamiltonian form at a fixed 1/240 s step, with contacts for spheres, boxes, ellipsoids and tori.</p></li>
+        <li><h3>Entities and components</h3><p>RealityKit-style entities and components, systems that update every frame, and row, column and grid layouts.</p></li>
+        <li><h3>WebGPU renderer</h3><p>Exact fills for concave shapes and holes, stroke reveals, toon-shaded meshes and chalk or pencil textures.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="runHeading">
+      <h2 class="section-title" id="runHeading">Run it yourself</h2>
+      <p class="section-intro">You need Swift 6.3, the <code>6.3-SNAPSHOT-2026-06-11-a-wasm32-unknown-wasip1-threads</code> Swift SDK, Bun, and a browser with WebGPU (Chrome or Edge 113+, Safari 18+).</p>
+      <div class="commands">
+        <div>
+          <h3>Test the core</h3>
+          <pre class="code"><code>swift test</code></pre>
+        </div>
+        <div>
+          <h3>Build a demo and serve it</h3>
+          <pre class="code"><code>swift package --swift-sdk 6.3-SNAPSHOT-2026-06-11-a-wasm32-unknown-wasip1-threads \
+  --allow-writing-to-directory js-example1 js --use-cdn --output js-example1 --product Example1
+bun bunserver.js            <span class="comment"># http://localhost:3000, with the headers threads need</span></code></pre>
+        </div>
+      </div>
+      <p class="note">The demos use WebAssembly threads, which browsers allow only on cross-origin isolated pages. <code>bunserver.js</code> sends the headers for that locally; on GitHub Pages a small service worker adds them, and the page reloads once on your first visit.</p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Physica by <a href="https://thiradonius.web.app/">Thiradon Mueangmo</a> · released into the public domain</p>
+      <ul data-family-render data-family-home data-family-exclude="current">
+        <template><li><a data-family-href="url" data-family-text="name"></a></li></template>
+        <li data-family-keep><a href="https://github.com/tirdon/Physica">Source on GitHub</a></li>
+        <li><a href="https://thiradonius.web.app/">Main site</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

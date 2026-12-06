@@ -162,10 +162,40 @@ Sources/PhysicaDemo/        wasm executables (browser demo apps)
              bundle js-example2/, shell example2.html
   Example0/  standalone wave-equation story; bundle js-example0/, example0.html
 Sources/StoryStudio/        WYSIWYG story editor; bundle js-studio/, studio.html
-index.html                  landing page linking to all web demos
+index.html                  website home page: the demos, the API in one example
+404.html                    GitHub Pages error page
+assets/                     website styles (physica.css, shell.css) and boot.js,
+                            which starts a demo's bundle or says why it cannot
+coi-serviceworker.js        cross-origin isolation on GitHub Pages
+.github/workflows/pages.yml builds the four bundles and deploys the website
 Tests/PhysicaTests/         swift-testing suites, debugString/snapshot assertions
 Tests/StoryStudioTests/     host tests for the editor's Document/Compiler/History
 ```
+
+## Website
+
+The website is published at <https://tirdon.github.io/Physica/> from `main` by
+`.github/workflows/pages.yml` (one-time setup: Settings → Pages → Source:
+GitHub Actions). The workflow builds the four WebAssembly bundles in a
+`swift:6.3.2` container with the SDK above, then publishes the HTML pages,
+`assets/`, `coi-serviceworker.js` and whatever bundles built. A page whose
+bundle is missing says so instead of showing an empty canvas.
+
+GitHub Pages cannot send the COOP/COEP headers that `bunserver.js` sends, so
+every demo page loads `coi-serviceworker.js` first: the service worker adds the
+headers and reloads the page once. Because the worker controls the whole site,
+every cross-origin file (fonts, MathJax, the family kit) is loaded with CORS.
+
+The pages share the look, navigation bar and footer of Thiradon's other sites
+through the family kit, served from the main site:
+`https://thiradonius.web.app/family/family.css` and `family.js`. The kit fills
+the bar and footer from one registry
+([MainWebsite `family/registry.js`](https://github.com/tirdon/MainWebsite/blob/main/family/registry.js)),
+where Physica is listed as a framework; each list also has plain links inside it
+that show if the kit cannot be reached. The story pages (`example0.html`,
+`example2.html`) and the studio keep their full-screen layout and get a fixed
+“← Physica” link instead of the bar, because the story maps page scroll from the
+very top to time.
 
 ## Testing
 

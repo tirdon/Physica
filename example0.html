@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Physica · Example0 — Wave Interference</title>
+  <!-- First: on GitHub Pages this service worker adds the isolation headers the
+       threaded WebAssembly build needs (bunserver.js sends them locally). -->
+  <script src="coi-serviceworker.js"></script>
+  <link rel="icon" href="https://thiradonius.web.app/family/logo.png">
+  <link rel="stylesheet" href="assets/shell.css">
+  <title>Wave Interference · Physica</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -130,9 +135,11 @@
     <div id="story-track"></div>
   </div>
   <p class="story-hint">Scroll to scrub · Space play/pause · ↑/↓ slides · ←/→ steps · Shift for indices</p>
+  <!-- Fixed, not a bar: the story maps page scroll from the very top to time. -->
+  <a class="physica-back" href="./">← Physica</a>
   <script type="module">
-    import { init } from "./js-example0/index.js";
-    await init({ getImports() { return {}; } });
+    import { boot } from "./assets/boot.js";
+    boot("js-example0", "Example0", document.getElementById("scene-host"));
   </script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+/* Shared by every demo page: the boot notice (assets/boot.js) and the link back
+   to the Physica home page on the full-screen story pages. */
+.boot-notice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: min(460px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(20, 21, 26, 0.94);
+  color: #ede8de;
+  font: 0.9375rem/1.6 "Inter", system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+.boot-notice + .boot-notice { top: calc(50% + 110px); }
+@media (max-width: 480px) {
+  .boot-notice { padding: 10px 14px; font-size: 0.8125rem; line-height: 1.5; }
+  .boot-notice strong { font-size: 0.9375rem; }
+}
+.boot-notice strong { display: block; margin-bottom: 4px; font-size: 1.05rem; }
+.boot-notice p { margin: 0; color: rgba(237, 232, 222, 0.8); }
+.boot-notice code { font-family: ui-monospace, monospace; font-size: 0.85em; color: #e89070; }
+
+.physica-back {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 10;
+  padding: 6px 14px;
+  border: 1px solid rgba(237, 232, 222, 0.18);
+  border-radius: 999px;
+  background: rgba(13, 13, 16, 0.72);
+  color: #ede8de;
+  font: 600 13px/1.5 "Inter", system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+.physica-back:hover { background: rgba(13, 13, 16, 0.9); color: #e89070; }
+.physica-back:focus-visible { outline: 2px solid #e89070; outline-offset: 3px; }
+
+/* Story Studio: sits in the right-hand end of the Inspector header. */
+.physica-back.compact {
+  top: 4px;
+  right: 10px;
+  padding: 3px 10px;
+  font-size: 11px;
+  backdrop-filter: none;
+  background: rgba(13, 20, 16, 0.9);
+}
