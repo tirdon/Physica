@@ -1,13 +1,24 @@
 /* Shared by every demo page: the boot notice (assets/boot.js), the link back
    to the Physica home page on the full-screen story pages, and the story
    pages' screen-size and foldable rules. */
-.boot-notice {
+.boot-notices {
   position: absolute;
   left: 50%;
   top: 50%;
   z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   width: min(460px, calc(100% - 32px));
   transform: translate(-50%, -50%);
+  /* A small stage (the studio on a flip phone) scrolls the notices instead of
+     letting them spill out under the page's controls. */
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+}
+/* The story pages pin their HUD and back link over the stage: keep clear of them. */
+#story-pin .boot-notices { max-height: calc(100% - 112px); }
+.boot-notice {
   padding: 18px 22px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
@@ -15,12 +26,7 @@
   color: #ede8de;
   font: 0.9375rem/1.6 "Inter", system-ui, -apple-system, sans-serif;
   text-align: left;
-  /* A small stage (the studio on a flip phone) scrolls the notice instead of
-     letting it spill out under the page's controls. */
-  max-height: calc(100% - 24px);
-  overflow-y: auto;
 }
-.boot-notice + .boot-notice { top: calc(50% + 110px); }
 @media (max-width: 480px) {
   .boot-notice { padding: 10px 14px; font-size: 0.8125rem; line-height: 1.5; }
   .boot-notice strong { font-size: 0.9375rem; }

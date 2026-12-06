@@ -3,8 +3,8 @@
 // The bundles (js-example0/, js-example1/, js-example2/, js-studio/) are build
 // output: `swift package … js --product <Name>` writes them locally, and the
 // GitHub Pages workflow builds them on deploy. If one is missing, or the
-// browser lacks WebGPU or cross-origin isolation, the page says so instead of
-// showing an empty canvas.
+// browser lacks WebGPU or cross-origin isolation, or the demo fails to start,
+// the page says so instead of showing an empty canvas.
 //
 //   <script type="module">
 //     import { boot } from "./assets/boot.js";
@@ -12,6 +12,15 @@
 //   </script>
 
 function notice(host, title, body) {
+  // One centred stack per page, so a second notice sits below the first
+  // however tall the first one is.
+  const parent = host ?? document.body;
+  let stack = parent.querySelector(":scope > .boot-notices");
+  if (!stack) {
+    stack = document.createElement("div");
+    stack.className = "boot-notices";
+    parent.append(stack);
+  }
   const box = document.createElement("div");
   box.className = "boot-notice";
   box.setAttribute("role", "status");
@@ -20,14 +29,26 @@ function notice(host, title, body) {
   const text = document.createElement("p");
   text.innerHTML = body;
   box.append(heading, text);
-  (host ?? document.body).append(box);
+  stack.append(box);
   return box;
 }
 
+// navigator.gpu alone is not enough: many browsers expose it but return no
+// adapter (Chrome on Linux, blocklisted graphics drivers).
+async function hasWebGPU() {
+  try {
+    return Boolean(await navigator.gpu?.requestAdapter());
+  } catch {
+    return false;
+  }
+}
+
 export async function boot(bundle, product, host) {
-  if (!("gpu" in navigator)) {
+  const webgpu = await hasWebGPU();
+  if (!webgpu) {
     notice(host, "This demo needs WebGPU",
-      "Try a recent Chrome, Edge or Safari (Chrome and Edge 113 or later, Safari 18 or later).");
+      "This browser or its graphics hardware does not provide it. Try a recent Chrome, Edge or Safari " +
+      "(Chrome and Edge 113 or later, Safari 18 or later).");
   }
   if (!window.crossOriginIsolated) {
     // coi-serviceworker.js reloads the page once to fix this; if it is still
@@ -47,5 +68,11 @@ export async function boot(bundle, product, host) {
       "or wait for the site’s deploy to finish.");
     return;
   }
-  await module.init({ getImports() { return {}; } });
+  try {
+    await module.init({ getImports() { return {}; } });
+  } catch (error) {
+    console.error(error);
+    // Without WebGPU the notice above already explains the failure.
+    if (webgpu) notice(host, "This demo stopped with an error", "Reload the page to try again; the browser console has the details.");
+  }
 }
