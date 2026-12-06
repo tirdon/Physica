@@ -23,6 +23,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      height: 100dvh;   /* the screen visible now, as phone toolbars slide in and out */
       display: flex;
       flex-direction: column;
     }
@@ -37,10 +38,16 @@
       user-select: none;
       -webkit-touch-callout: none;   /* no long-press callout interrupting a touch/pen drag */
     }
+    /* Edge to edge (viewport-fit=cover): the controls keep clear of notches,
+       rounded corners and the home indicator. */
     #story-hud {
       position: absolute;
-      top: 14px;
-      left: 16px;
+      top: max(14px, env(safe-area-inset-top));
+      left: max(16px, env(safe-area-inset-left));
+      max-width: calc(100% - 170px);   /* clear of the "← Physica" link */
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       padding: 6px 12px;
       border-radius: 8px;
       background: rgba(18, 26, 20, 0.7);
@@ -52,9 +59,9 @@
     #story-caption {
       position: absolute;
       left: 50%;
-      bottom: 64px;
+      bottom: calc(64px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      max-width: min(82%, 720px);
+      max-width: min(calc(100% - 32px), 720px);
       padding: 10px 18px;
       border-radius: 10px;
       background: rgba(10, 16, 12, 0.72);
@@ -68,11 +75,15 @@
     #story-caption.show { opacity: 1; }
     #story-actions {
       position: absolute;
-      bottom: 16px;
-      left: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      left: max(16px, env(safe-area-inset-left));
+      right: max(16px, env(safe-area-inset-right));
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+      pointer-events: none;   /* the row spans the width; only its buttons take taps */
     }
+    #story-actions > * { pointer-events: auto; }
     #story-actions button {
       padding: 7px 14px;
       border: 1px solid #3a544299;
@@ -113,14 +124,17 @@
     }
     .story-hint {
       position: fixed;
-      bottom: 16px;
-      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
+      max-width: calc(100% - 32px);
+      margin: 0;
       color: #5a6b60;
       font-size: 12px;
+      text-align: right;
       pointer-events: none;
     }
   </style>
-  <!-- After the inline styles: its screen-size and foldable rules override them. -->
+  <!-- After the inline styles: its screen-size and foldable rules adjust them. -->
   <link rel="stylesheet" href="assets/shell.css">
 </head>
 <body>

@@ -7,6 +7,7 @@
        threaded WebAssembly build needs (bunserver.js sends them locally). -->
   <script src="coi-serviceworker.js"></script>
   <link rel="icon" href="https://thiradonius.web.app/family/logo.png">
+  <link rel="stylesheet" href="assets/shell.css">
   <title>Story Studio · Physica</title>
   <style>
     :root { color-scheme: dark; }
@@ -14,6 +15,7 @@
     body {
       margin: 0;
       height: 100vh;
+      height: 100dvh;   /* the screen visible now, as phone toolbars slide in and out */
       overflow: hidden;
       background: #0a0f0c;
       color: #e8e8ec;
@@ -24,6 +26,9 @@
     #studio {
       display: grid;
       height: 100vh;
+      height: 100dvh;
+      /* Edge to edge (viewport-fit=cover): clear of notches and the home indicator. */
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       grid-template-columns: 212px 1fr 248px;
       grid-template-rows: 1fr 168px;
       grid-template-areas:
@@ -379,9 +384,48 @@
       flex: none; min-width: 128px; color: #cfe9d6; font: 12px/1.5 ui-monospace, monospace;
     }
     .help-row span { color: #b9c8be; font-size: 13px; }
+    /* ── Every screen ─────────────────────────────────────────── */
+    /* Short screens: a slimmer timeline gives the stage the room. */
+    @media (max-height: 540px) {
+      #studio { grid-template-rows: minmax(0, 1fr) 118px; }
+    }
+    /* Narrow screens: the stage on top, then the panels; the page scrolls.
+       (svh: the stage keeps its size while phone toolbars slide.) */
+    @media (max-width: 820px) {
+      body { height: auto; overflow: auto; }
+      #studio {
+        height: auto;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: min(72svh, 80vw, 560px) auto auto auto;
+        grid-template-areas: "stage" "slides" "inspector" "timeline";
+      }
+      #studio-slides, #studio-inspector { border: 0; border-top: 1px solid rgba(120, 160, 140, 0.12); max-height: 50vh; }
+      #studio-timeline { min-height: 168px; }
+    }
+    /* Foldable, like a book: the stage fills the left screen; slides,
+       inspector and timeline share the right. */
+    @media (horizontal-viewport-segments: 2) {
+      #studio {
+        grid-template-columns:
+          env(viewport-segment-width 0 0)
+          calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))
+          minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) 168px;
+        grid-template-areas: "stage . slides inspector" "stage . timeline timeline";
+      }
+    }
+    /* Foldable, like a laptop: stage and panels on the upper screen, the
+       timeline on the lower one. */
+    @media (vertical-viewport-segments: 2) {
+      #studio {
+        grid-template-rows:
+          env(viewport-segment-height 0 0)
+          calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0))
+          minmax(0, 1fr);
+        grid-template-areas: "slides stage inspector" ". . ." "timeline timeline timeline";
+      }
+    }
   </style>
-  <!-- After the inline styles: its screen-size and foldable rules override them. -->
-  <link rel="stylesheet" href="assets/shell.css">
 </head>
 <body>
   <div id="studio">
